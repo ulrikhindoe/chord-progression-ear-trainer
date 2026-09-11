@@ -37,7 +37,7 @@ See `spec-data.md` for the data structure.
   - **Chords Volume**: Adjustable slider to control the volume of the chords.
   - **Improvised Voice Volume**: Adjustable slider to control the volume of the improvising instrument.
   - **Drum Volume**: Adjustable slider to control the volume of the drum set.
-  - **Tempo**: Adjustable playback speed (BPM). Changing BPM should scale the duration of the chords. The range should be from 120 BPM to 250 BPM.
+  - **Tempo**: Adjustable playback speed (BPM). Changing BPM should scale the duration of the chords. The range should be from 80 BPM to 250 BPM.
 
 ### 3. User Interaction
 - **Controls**: Play and Stop buttons.
