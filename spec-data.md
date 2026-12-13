@@ -23,6 +23,11 @@ const chordProgressions = [
     { chords: "i bIII iv bVI" },
     { chords: "i iv bVII bIII" },
     { chords: "i bVI iv V" },
+    { chords: "i bVII v bVI" },
+    { chords: "i bVI bIII v" },
+    { chords: "i bVI bVII V" },
+    { chords: "i bVI bIII V" },
+    { chords: "i bVII bbIII bVI" },
     { chords: "I V IV I" },
     { chords: "I IV V I" },
     { chords: "I ii V I" },
@@ -34,9 +39,14 @@ const chordProgressions = [
     { chords: "I V vi IV" },
     { chords: "I V ii IV" },
     { chords: "I III IV iv" },
+    { chords: "I iii IV V" },
+    { chords: "I V ii vi" },
     { chords: "iv i bIII bVII" },
     { chords: "bIV bVII i bVII" },
     { chords: "ii V I vi" },
     { chords: "IV V iii vi" },
+    { chords: "IV V iii iv" },
+    { chords: "ii V iii iv" },
+    { chords: "bVI bVII v i" }
 ];
 ```
