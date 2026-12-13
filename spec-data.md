@@ -27,7 +27,7 @@ const chordProgressions = [
     { chords: "i bVI bIII v" },
     { chords: "i bVI bVII V" },
     { chords: "i bVI bIII V" },
-    { chords: "i bVII bbIII bVI" },
+    { chords: "i bVII bIII bVI" },
     { chords: "I V IV I" },
     { chords: "I IV V I" },
     { chords: "I ii V I" },

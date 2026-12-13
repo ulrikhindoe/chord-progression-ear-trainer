@@ -26,7 +26,7 @@ const chordProgressions = [
     { name: "i bVI bIII v", chords: ["i", "bVI", "bIII", "v"] },
     { name: "i bVI bVII V", chords: ["i", "bVI", "bVII", "V"] },
     { name: "i bVI bIII V", chords: ["i", "bVI", "bIII", "V"] },
-    { name: "i bVII bbIII bVI", chords: ["i", "bVII", "bbIII", "bVI"] },
+    { name: "i bVII bIII bVI", chords: ["i", "bVII", "bbIII", "bVI"] },
     { name: "I V IV I", chords: ["I", "V", "IV", "I"] },
     { name: "I IV V I", chords: ["I", "IV", "V", "I"] },
     { name: "I ii V I", chords: ["I", "ii", "V", "I"] },
@@ -193,10 +193,8 @@ const ROMAN_INTERVALS = {
 function parseRoman(symbol) {
     let s = symbol;
     let accidental = 0;
-    while (s.startsWith('b') || s.startsWith('#')) {
-        accidental += s.startsWith('b') ? -1 : 1;
-        s = s.substring(1);
-    }
+    if (s.startsWith('b')) { accidental = -1; s = s.substring(1); }
+    else if (s.startsWith('#')) { accidental = 1; s = s.substring(1); }
 
     const isMajor = s === s.toUpperCase();
     const lower = s.toLowerCase();
