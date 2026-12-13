@@ -22,6 +22,11 @@ const chordProgressions = [
     { name: "i bIII iv bVI", chords: ["i", "bIII", "iv", "bVI"] },
     { name: "i iv bVII bIII", chords: ["i", "iv", "bVII", "bIII"] },
     { name: "i bVI iv V", chords: ["i", "bVI", "iv", "V"] },
+    { name: "i bVII v bVI", chords: ["i", "bVII", "v", "bVI"] },
+    { name: "i bVI bIII v", chords: ["i", "bVI", "bIII", "v"] },
+    { name: "i bVI bVII V", chords: ["i", "bVI", "bVII", "V"] },
+    { name: "i bVI bIII V", chords: ["i", "bVI", "bIII", "V"] },
+    { name: "i bVII bbIII bVI", chords: ["i", "bVII", "bbIII", "bVI"] },
     { name: "I V IV I", chords: ["I", "V", "IV", "I"] },
     { name: "I IV V I", chords: ["I", "IV", "V", "I"] },
     { name: "I ii V I", chords: ["I", "ii", "V", "I"] },
@@ -33,10 +38,15 @@ const chordProgressions = [
     { name: "I V vi IV", chords: ["I", "V", "vi", "IV"] },
     { name: "I V ii IV", chords: ["I", "V", "ii", "IV"] },
     { name: "I III IV iv", chords: ["I", "III", "IV", "iv"] },
+    { name: "I iii IV V", chords: ["I", "iii", "IV", "V"] },
+    { name: "I V ii vi", chords: ["I", "V", "ii", "vi"] },
     { name: "iv i bIII bVII", chords: ["iv", "i", "bIII", "bVII"] },
     { name: "bIV bVII i bVII", chords: ["bIV", "bVII", "i", "bVII"] },
     { name: "ii V I vi", chords: ["ii", "V", "I", "vi"] },
     { name: "IV V iii vi", chords: ["IV", "V", "iii", "vi"] },
+    { name: "IV V iii iv", chords: ["IV", "V", "iii", "iv"] },
+    { name: "ii V iii iv", chords: ["ii", "V", "iii", "iv"] },
+    { name: "bVI bVII v i", chords: ["bVI", "bVII", "v", "i"] },
 ];
 
 const defaultState = {
@@ -183,8 +193,10 @@ const ROMAN_INTERVALS = {
 function parseRoman(symbol) {
     let s = symbol;
     let accidental = 0;
-    if (s.startsWith('b')) { accidental = -1; s = s.substring(1); }
-    else if (s.startsWith('#')) { accidental = 1; s = s.substring(1); }
+    while (s.startsWith('b') || s.startsWith('#')) {
+        accidental += s.startsWith('b') ? -1 : 1;
+        s = s.substring(1);
+    }
 
     const isMajor = s === s.toUpperCase();
     const lower = s.toLowerCase();
